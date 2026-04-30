@@ -1,9 +1,7 @@
 # ⬡ Reality Check – AI Idea Validator
 
 Stop dreaming. Start validating. Reality Check is a sleek, AI-powered web application that analyzes your startup or business ideas, providing deep market insights, competitor analysis, and a structured launch roadmap—all delivered with absolute brutal honesty.
-
-![Reality Check Preview](https://via.placeholder.com/800x400.png?text=Reality+Check+UI) <!-- Update this with an actual screenshot -->
-
+![Reality Check Preview](public/preview.png)
 ## ✨ Features
 
 - **Brutally Honest AI Analysis**: Uses the advanced Groq Llama 3.1 model to dissect your idea's potential.
