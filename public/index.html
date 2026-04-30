@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Reality Check – Validate your startup idea with AI-powered analysis. Get market demand, competitor insights, and brutal feedback." />
+  <meta name="keywords" content="idea validator, startup, AI, market research, idea analysis, reality check" />
+  <meta name="author" content="Reality Check" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Reality Check – Idea Validator" />
+  <meta property="og:description" content="Stop dreaming. Start validating. Get brutal AI feedback on your next big idea." />
+  <meta property="og:type" content="website" />
+
+  <title>Reality Check – Idea Validator</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
+      <div class="sidebar-header">
+        <button class="btn-new-idea" id="sidebarNewBtn">
+          <span class="btn-icon">+</span> New Idea
+        </button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </aside>
+
+    <div class="main-wrapper">
+      <!-- ========== HEADER ========== -->
+      <header class="site-header" role="banner">
+        <div class="header-inner">
+          <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="logo" aria-label="Reality Check">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">REALITY<em>CHECK</em></span>
+      </div>
+
+      <nav class="header-controls" aria-label="Site controls">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+          <span class="theme-icon">☀</span>
+        </button>
+
+        <!-- Roast Mode Toggle -->
+        <div class="roast-toggle-wrap">
+          <label class="roast-label" for="roastToggle">
+            <span class="roast-emoji">🔥</span> Roast Mode
+          </label>
+          <button class="roast-toggle" id="roastToggle" role="switch" aria-checked="false">
+            <span class="roast-knob"></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          AI-Powered Validation Engine
+        </div>
+
+        <h1 class="hero-headline">
+          <span class="headline-line">Stop</span>
+          <span class="headline-line accent">Dreaming.</span>
+          <span class="headline-line">Start</span>
+          <span class="headline-line accent">Validating.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Drop your idea. We'll tell you if it's gold or garbage — with data, roasts, and zero mercy.
+        </p>
+
+        <!-- INPUT AREA -->
+        <div class="input-card" role="search">
+          <label for="ideaInput" class="input-label">Describe Your Idea</label>
+          <div class="input-wrap">
+            <textarea
+              id="ideaInput"
+              class="idea-input"
+              placeholder="e.g. An app that matches dog owners with freelance dog psychologists..."
+              rows="4"
+              maxlength="1000"
+            ></textarea>
+            <div class="char-count" id="charCount">0 / 1000</div>
+          </div>
+
+          <div class="input-actions">
+            <button class="btn-analyze" id="analyzeBtn">
+              <span class="btn-text">Analyze Idea</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Error banner -->
+        <div class="error-banner" id="errorBanner" role="alert" hidden>
+          <span class="error-icon">⚠</span>
+          <span class="error-text" id="errorText"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOADING STATE -->
+    <section class="loading-section" id="loadingSection" hidden>
+      <div class="loading-inner">
+        <div class="scanner">
+          <div class="scanner-beam"></div>
+          <div class="scanner-grid"></div>
+        </div>
+        <p class="loading-label" id="loadingLabel">Analyzing...</p>
+      </div>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section class="results-section" id="resultsSection" hidden>
+      <div class="results-header">
+        <h2>Analysis Complete</h2>
+        <button class="btn-reset" id="resetBtn">← New Idea</button>
+      </div>
+
+      <!-- Score Card -->
+      <div class="score-card card" id="scoreCard">
+        <div class="score-label-wrap">
+          <h3 class="card-title">Viability Score</h3>
+          <span class="score-badge" id="scoreBadge">0/10</span>
+        </div>
+        <div class="score-meter" aria-valuenow="0" aria-valuemin="0" aria-valuemax="10">
+          <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+        </div>
+        <p class="score-verdict" id="scoreVerdict"></p>
+      </div>
+
+      <!-- Grid of detail cards -->
+      <div class="cards-grid">
+        <article class="card">
+          <h3 class="card-title">📈 Market Demand</h3>
+          <div class="card-body" id="marketBody"></div>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">⚔️ Competitor Insight</h3>
+          <div class="card-body" id="competitorBody"></div>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">💰 Monetization</h3>
+          <div class="card-body" id="monetizationBody"></div>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">🎯 Target Audience</h3>
+          <div class="card-body" id="audienceBody"></div>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">⚠️ Risk Assessment</h3>
+          <div class="card-body" id="risksBody"></div>
+        </article>
+
+      </div>
+
+      <!-- Kickstart Roadmap -->
+      <div class="roadmap-section" id="roadmapSection" hidden>
+        <h3 class="roadmap-heading">🗺️ Kickstart Roadmap</h3>
+        <p class="roadmap-sub">Your phased action plan to go from idea to traction.</p>
+        <div class="roadmap-timeline" id="roadmapTimeline"></div>
+      </div>
+
+      <!-- Roast Card -->
+      <article class="card roast-card" id="roastCard" hidden>
+        <h3 class="card-title">🔥 The Roast</h3>
+        <div class="roast-body" id="roastBody"></div>
+      </article>
+
+      <!-- VOTING & FEEDBACK -->
+      <div class="vote-section">
+        <h3>Analysis Feedback</h3>
+        <p class="text-muted">Was this assessment accurate? Help us improve.</p>
+
+        <div class="vote-buttons">
+          <button class="vote-btn" id="voteUpBtn">👍 Helpful</button>
+          <button class="vote-btn" id="voteDownBtn">👎 Not Helpful</button>
+        </div>
+        <div class="vote-feedback" id="voteFeedback"></div>
+
+        <div class="feedback-wrap">
+          <label for="feedbackInput" class="roast-label">Detailed Feedback (Optional)</label>
+          <textarea class="feedback-input" id="feedbackInput" placeholder="Tell us why or what else you'd like to see..."></textarea>
+          <button class="btn-feedback" id="submitFeedbackBtn">Submit Feedback</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for dreamers who need a reality check. &copy; 2026</p>
+  </footer>
+    </div> <!-- /.main-wrapper -->
+  </div> <!-- /.app-container -->
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
